@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+.env
+*.pyc
+.vite/
+reports/
+uploads/
+study_planner.db
+
