@@ -1,11 +1,19 @@
+
+
+import streamlit as st
 import streamlit as st
 
+def tr(key, default=None):
+    lang = st.session_state.get("language", "en")
+    return key if lang == "en" else "translated"
 
+# -------------------------------
+# Language Config
+# -------------------------------
 SUPPORTED_LANGUAGES = [
     ("English", "en"),
     ("Kannada", "kn"),
 ]
-
 
 TRANSLATIONS = {
     "kn": {
@@ -58,20 +66,57 @@ TRANSLATIONS = {
     }
 }
 
-
+# -------------------------------
+# Translation Function
+# -------------------------------
 def tr(key, default=None):
     lang = st.session_state.get("language", "en")
+
     if lang == "en":
-        return default if default is not None else key
-    return TRANSLATIONS.get(lang, {}).get(key, default if default is not None else key)
+        return default if default else key.replace("_", " ").title()
 
+    return TRANSLATIONS.get(lang, {}).get(
+        key,
+        default if default else key
+    )
 
+# -------------------------------
+# Language Helpers
+# -------------------------------
 def language_options():
     return [code for _label, code in SUPPORTED_LANGUAGES]
-
 
 def language_label(code):
     for label, lang_code in SUPPORTED_LANGUAGES:
         if lang_code == code:
             return label
     return code
+
+# -------------------------------
+# Initialize Session State
+# -------------------------------
+if "language" not in st.session_state:
+    st.session_state.language = "en"
+
+# -------------------------------
+# Language Selector UI
+# -------------------------------
+selected_lang = st.selectbox(
+    tr("language", "Language"),
+    language_options(),
+    format_func=language_label
+)
+
+st.session_state.language = selected_lang
+
+# -------------------------------
+# Example UI (TEST)
+# -------------------------------
+st.title(tr("welcome_to", "Welcome to MentorixAI"))
+st.write(tr("tagline", "Smart Monitoring. Smart Learning."))
+
+st.subheader(tr("login", "Login"))
+st.button(tr("register", "Register"))
+
+st.write(tr("student", "Student"))
+st.write(tr("parent", "Parent"))

@@ -2,6 +2,7 @@ import re
 import os
 from pathlib import Path
 from uuid import uuid4
+from i18n import tr
 
 import streamlit as st
 
